@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ScoutPro Metrics</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/papaparse@5.5.3/papaparse.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <link href="https://unpkg.com/tabulator-tables@6.2.5/dist/css/tabulator_midnight.min.css" rel="stylesheet">
+    <script src="https://unpkg.com/tabulator-tables@6.2.5/dist/js/tabulator.min.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1 id="title">ScoutPro Metrics</h1>
+        <p id="subtitle">Análisis profesional de futbolistas</p>
+      </div>
+      <div class="lang-selector">
+        <label for="language" id="langLabel">Idioma</label>
+        <select id="language"><option value="es">Español</option><option value="en">English</option></select>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="card">
+        <h2 id="portfolioTitle">Cartera de jugadores</h2>
+        <p id="portfolioDesc">Guarda y prioriza tus jugadores objetivo.</p>
+        <div class="row"><input id="playerName" type="text" /><select id="playerStatus"></select><button id="addPlayer">Agregar</button></div>
+        <ul id="portfolioList" class="list"></ul>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2 id="radarTitle">Radar editable (10 métricas)</h2>
+          <select id="presetSelect"></select>
+        </div>
+        <p id="radarDesc">Ajusta las métricas para comparar rendimiento.</p>
+        <div id="metricsContainer" class="metrics-grid"></div>
+        <div class="row"><input id="playerAName" type="text" placeholder="Jugador A" /><input id="playerBName" type="text" placeholder="Jugador B" /></div>
+        <div class="row"><button id="randomizeB">Simular Jugador B</button></div>
+        <canvas id="radarChart"></canvas>
+      </section>
+
+      <section class="card full-width">
+        <h2 id="uploadTitle">Carga de archivos</h2>
+        <p id="uploadDesc">Sube archivos .csv o .xlsx para importar métricas.</p>
+        <label class="upload-box" for="fileInput" id="uploadBox">Haz clic o arrastra un archivo aquí</label>
+        <input id="fileInput" type="file" accept=".csv,.xlsx" hidden />
+        <div id="uploadStatus"></div>
+        <div class="row"><input id="tableSearch" type="text" placeholder="Buscar jugador o métrica" /></div>
+        <div class="table-wrap"><div id="dataTable"></div></div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
